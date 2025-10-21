@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ad Viewer App</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      color: white;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: white;
+      color: #333;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 10px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ddd;
+    }
+
+    #adContainer {
+      margin-top: 20px;
+      width: 320px;
+      height: 250px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎬 বিজ্ঞাপন দেখুন</h1>
+
+  <button onclick="showAd('ad1')">Ad 1 দেখুন</button>
+  <button onclick="showAd('ad2')">Ad 2 দেখুন</button>
+
+  <div id="adContainer">
+    <div id="baa8f557c334370eebb83a8dcb6121ba641c493e"></div>
+  </div>
+
+  <script async src="https://partner.adextra.io/jt/baa8f557c334370eebb83a8dcb6121ba641c493e.js"></script>
+
+  <script>
+    function showAd(type) {
+      const adBox = document.getElementById('baa8f557c334370eebb83a8dcb6121ba641c493e');
+      adBox.innerHTML = ''; // পুরোনো বিজ্ঞাপন ক্লিয়ার
+      
+      // বিজ্ঞাপন স্ক্রিপ্ট আবার লোড করা
+      const script = document.createElement('script');
+      script.src = "https://partner.adextra.io/jt/baa8f557c334370eebb83a8dcb6121ba641c493e.js";
+      script.async = true;
+      adBox.appendChild(script);
+    }
+  </script>
+</body>
+</html>
